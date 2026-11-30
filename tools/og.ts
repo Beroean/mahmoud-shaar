@@ -136,6 +136,10 @@ const DALLAH = `
 const BARS = `
   <path d="M4 3v18"/>
   <path d="M4 6h15M4 10h12M4 14h8M4 18h5"/>`;
+const SINCE = `
+  <path d="M2.5 21h19"/>
+  <path d="M12 3v15" stroke-dasharray="2 2.2"/>
+  <path d="m3.5 15 4-2.5 4.5 1.5 3-5 5.5 3"/>`;
 
 /** Draws one of the icons above at (x, y), `size` px square, with a stroke `stroke` px wide. */
 const icon = (paths: string, x: number, y: number, size: number, color: string, stroke: number) => {
@@ -231,6 +235,16 @@ const IMAGES: Record<string, string> = {
   <text x="80" y="506" font-family="${MONO}" font-size="24" fill="${PAPER}" fill-opacity="0.6">each from its first figure to its latest</text>
   ${profileRow(820, 180, 300)}
   ${footer("mahmoudshaar.com/country", "World Bank · WDI · WGI")}`),
+
+  // No figures: they change nightly and this image is committed. SinceIcon, drawn 14× larger.
+  syria: frame(`
+  ${overline("SYRIA RECOVERY TRACKER")}
+  <text x="80" y="290" font-family="${SERIF}" font-size="96" fill="${PAPER}">Syria since</text>
+  <text x="80" y="400" font-family="${SERIF}" font-style="italic" font-size="96" fill="${GOLD}">Liberation Day</text>
+  <text x="80" y="470" font-family="${MONO}" font-size="24" fill="${PAPER}" fill-opacity="0.6">By the record: better, worse or little changed</text>
+  <text x="80" y="506" font-family="${MONO}" font-size="24" fill="${PAPER}" fill-opacity="0.6">since 8 December 2024, measure by measure</text>
+  ${icon(SINCE, 870, 150, 250, GOLD, 3.2)}
+  ${footer("mahmoudshaar.com/syria", "Updated nightly")}`),
 
   // The sample line must never be a real puzzle (it would spoil it); it is reserved in
   // content/shakkil/rejected.yaml.

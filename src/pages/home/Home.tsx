@@ -12,6 +12,7 @@ import {
   GitHubIcon,
   HarakaIcon,
   LinkedInIcon,
+  SinceIcon,
   TrendIcon,
 } from "../../components/icons";
 
@@ -93,6 +94,15 @@ const EXPERIMENTS: Experiment[] = [
     blurb:
       "Pick a country and see which World Bank measures of health, living standards, education and governance are better or worse than when records began, with the source and the rule shown for each.",
     cta: "Open a profile",
+  },
+  {
+    href: "/syria/",
+    icon: <SinceIcon />,
+    kicker: "Syria Recovery Tracker",
+    title: "Syria Since Liberation Day",
+    blurb:
+      "Some thirty measures of displacement, violence, prices, aid, governance and connectivity, each compared before and after 8 December 2024, with what got worse shown as plainly as what got better. Updated nightly.",
+    cta: "Open the tracker",
   },
 ];
 

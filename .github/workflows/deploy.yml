@@ -50,6 +50,22 @@ jobs:
       - name: Build explorer data (WDI, WGI)
         if: github.event_name != 'pull_request'
         run: npm run wdi
+      # Syria Recovery Tracker (tools/syria/build.ts), after the WDI step: it reads Syria's World Bank
+      # figures from there. A failing feed never fails the build: each feed's last good download is
+      # kept in .cache/syria and shown as not refreshed. The cache key changes every run so the
+      # newest copy is saved; restore-keys picks up the latest earlier one.
+      - uses: actions/cache@v6
+        if: github.event_name != 'pull_request'
+        with:
+          path: .cache/syria
+          key: syria-${{ github.run_id }}
+          restore-keys: syria-
+      - name: Build Syria tracker data
+        if: github.event_name != 'pull_request'
+        run: npm run syria
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+          CF_RADAR_TOKEN: ${{ secrets.CF_RADAR_TOKEN }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
