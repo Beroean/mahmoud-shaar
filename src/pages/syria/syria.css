@@ -1,0 +1,38 @@
+/*
+ * The tracker in Arabic (html.syria-ar, set by i18n.ts applyLang).
+ *
+ * Amiri draws the Arabic letters, but only those: @fontsource's Amiri has no unicode-range, and
+ * its parentheses come out mirrored twice in right-to-left text (they face the wrong way). So this
+ * face is Amiri limited to the Arabic blocks (letters, Arabic-Indic digits, ٪ ٫ ٬ ، ؛ ؟ and the
+ * direction marks), and parentheses, Latin names and other punctuation fall through to a serif
+ * that mirrors correctly.
+ *
+ * Everything is a little larger, since Amiri's letters are smaller than IBM Plex Mono's at the
+ * same size. Letter spacing would pull Arabic's joined letters apart, and Amiri has no italic, so
+ * both are turned off.
+ */
+@font-face {
+  font-family: "Syria Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("../../../node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2") format("woff2"),
+    url("../../../node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff") format("woff");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+html.syria-ar {
+  font-size: 118.75%;
+}
+html.syria-ar body,
+html.syria-ar .font-serif,
+html.syria-ar .font-mono {
+  font-family: "Syria Arabic", Georgia, "Times New Roman", serif;
+}
+html.syria-ar * {
+  letter-spacing: 0 !important;
+}
+html.syria-ar .italic {
+  font-style: normal;
+}

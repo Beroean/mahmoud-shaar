@@ -1,0 +1,152 @@
+# Syria Recovery Tracker: figures and events with no data feed, entered by hand.
+#
+# Checked by tools/syria/curated.ts on every build (npm run syria). The build fails on a malformed
+# entry and warns when an entry's `checked` date is more than 90 days old: re-check it against its
+# source, then update `checked` (and the value, if it changed).
+#
+# Every entry carries its words in English and Arabic: the page has both. Write Arabic with Western
+# digits (2025); the page shows them as Arabic-Indic ones.
+#
+# series: indicator id (see src/pages/syria/indicators.ts) → one entry per year.
+#   year      the year the figure describes (not the edition's year: Freedom in the World 2026
+#             describes 2025)
+#   value     the figure as published
+#   label     what it is, shown on the page (e.g. the edition); label_ar in Arabic
+#   source    https link to the publisher's page or a report quoting it
+#   checked   when someone last checked the value against the source, YYYY-MM-DD
+#
+# events: shown on the timeline, oldest first. List setbacks as readily as steps forward.
+#   date      YYYY-MM-DD, or YYYY-MM when reports disagree on the day
+#   title, title_ar, detail and detail_ar (optional, together), source, checked: as above
+
+series:
+  fh-total:
+    - year: 2024
+      value: 5
+      label: Freedom in the World 2025
+      label_ar: الحرية في العالم 2025
+      source: https://freedomhouse.org/country/syria/freedom-world/2026
+      checked: 2026-11-30
+    - year: 2025
+      value: 10
+      label: Freedom in the World 2026
+      label_ar: الحرية في العالم 2026
+      source: https://freedomhouse.org/country/syria/freedom-world/2026
+      checked: 2026-11-30
+
+  rsf-rank:
+    - year: 2024
+      value: 177
+      label: World Press Freedom Index 2025
+      label_ar: التصنيف العالمي لحرية الصحافة 2025
+      source: https://english.enabbaladi.net/archives/2026/04/syria-advances-36-places-in-press-freedom-index/
+      checked: 2026-11-30
+    - year: 2025
+      value: 141
+      label: World Press Freedom Index 2026
+      label_ar: التصنيف العالمي لحرية الصحافة 2026
+      source: https://rsf.org/en/country/syria
+      checked: 2026-11-30
+
+  cpi:
+    - year: 2024
+      value: 12
+      label: Corruption Perceptions Index 2024
+      label_ar: مؤشر مدركات الفساد 2024
+      source: https://english.enabbaladi.net/archives/2026/02/syria-ranks-172nd-on-the-2025-corruption-perceptions-index/
+      checked: 2026-11-30
+    - year: 2025
+      value: 15
+      label: Corruption Perceptions Index 2025 (172nd of 182)
+      label_ar: مؤشر مدركات الفساد 2025 (المرتبة 172 من 182)
+      source: https://www.transparency.org/en/countries/syria
+      checked: 2026-11-30
+
+events:
+  - date: 2024-12-08
+    title: The Assad government falls
+    title_ar: سقوط نظام الأسد
+    detail: Opposition forces led by Hayat Tahrir al-Sham take Damascus and Bashar al-Assad leaves the country, ending more than 50 years of Assad family rule.
+    detail_ar: قوات المعارضة بقيادة هيئة تحرير الشام تدخل دمشق ويغادر بشار الأسد البلاد، فينتهي حكم عائلة الأسد الذي دام أكثر من 50 عاماً.
+    source: https://www.aljazeera.com/news/2024/12/10/syria
+    checked: 2026-11-30
+
+  - date: 2025-02-24
+    title: The EU suspends some sanctions
+    title_ar: الاتحاد الأوروبي يعلّق بعض العقوبات
+    detail: A first, reversible suspension of some EU sectoral sanctions, ahead of the wider lifting in May.
+    detail_ar: تعليق أول، قابل للتراجع عنه، لبعض العقوبات القطاعية الأوروبية، قبل رفعها على نطاق أوسع في أيار.
+    source: https://north-africa-middle-east-gulf.ec.europa.eu/news/syria-eu-adopts-legal-acts-lift-economic-sanctions-syria-enacting-recent-political-agreement-2025-05-28_en
+    checked: 2026-11-30
+
+  - date: 2025-03-06
+    title: Mass killings on the coast
+    title_ar: مجازر في الساحل
+    detail: About 1,400 people, mostly Alawite civilians, are killed over several days in Latakia and Tartus. A UN commission later finds that government-affiliated forces committed widespread and systematic violations that may amount to war crimes, as did fighters loyal to the former government.
+    detail_ar: مقتل نحو 1,400 شخص، معظمهم من المدنيين العلويين، على مدى عدة أيام في اللاذقية وطرطوس. وخلصت لجنة أممية لاحقاً إلى أن قوات تابعة للحكومة ارتكبت انتهاكات واسعة وممنهجة قد ترقى إلى جرائم حرب، وكذلك فعل مقاتلون موالون للحكومة السابقة.
+    source: https://www.aljazeera.com/news/2025/8/14/war-crimes-likely-committed-by-both-sides-in-syria-sectarian-violence-un-commission-says
+    checked: 2026-11-30
+
+  - date: 2025-05-28
+    title: The EU lifts its economic sanctions
+    title_ar: الاتحاد الأوروبي يرفع عقوباته الاقتصادية
+    detail: The EU lifts its economic sanctions except those based on security grounds, and keeps targeted sanctions on people linked to the Assad government.
+    detail_ar: الاتحاد الأوروبي يرفع عقوباته الاقتصادية باستثناء ما يقوم منها على أسس أمنية، ويُبقي العقوبات الموجّهة إلى أشخاص مرتبطين بنظام الأسد.
+    source: https://north-africa-middle-east-gulf.ec.europa.eu/news/syria-eu-adopts-legal-acts-lift-economic-sanctions-syria-enacting-recent-political-agreement-2025-05-28_en
+    checked: 2026-11-30
+
+  - date: 2025-06-30
+    title: The US ends its Syria sanctions program
+    title_ar: الولايات المتحدة تنهي برنامج عقوباتها على سوريا
+    detail: Executive Order 14312 ends the program from 1 July 2025 and removes 518 people and entities from the US sanctions list. Sanctions on Assad and his associates stay.
+    detail_ar: الأمر التنفيذي 14312 ينهي البرنامج اعتباراً من 1 تموز 2025 ويحذف 518 شخصاً وكياناً من قائمة العقوبات الأمريكية. وتبقى العقوبات على الأسد والمقرّبين منه.
+    source: https://www.govinfo.gov/content/pkg/FR-2025-07-03/html/2025-12506.htm
+    checked: 2026-11-30
+
+  - date: 2025-07-13
+    title: Violence in Suwayda
+    title_ar: العنف في السويداء
+    detail: Fighting between Druze groups, Bedouin tribes and government forces in Suwayda province. The Syrian Network for Human Rights documented at least 1,013 people killed and at least 986 injured from 13 July to 1 August.
+    detail_ar: قتال بين فصائل درزية وعشائر بدوية والقوات الحكومية في محافظة السويداء. ووثّقت الشبكة السورية لحقوق الإنسان مقتل 1,013 شخصاً على الأقل وإصابة 986 على الأقل بين 13 تموز و1 آب.
+    source: https://snhr.org/blog/2025/08/01/the-death-of-89-civilians-including-13-children-and-10-women-and-one-death-due-to-torture-recorded-july-2025-in-syria/
+    checked: 2026-11-30
+
+  - date: 2025-10-05
+    title: An indirect vote for a new parliament
+    title_ar: اقتراع غير مباشر لمجلس شعب جديد
+    detail: About 6,000 to 7,000 electors, chosen through committees appointed by the government, fill most of the 140 elected seats; the president appoints another 70. Votes in Suwayda and parts of the northeast are postponed, and few women or members of minorities win seats.
+    detail_ar: نحو 6,000 إلى 7,000 ناخب، اختيروا عبر لجان عيّنتها الحكومة، يملؤون معظم المقاعد المنتخبة الـ140، ويعيّن الرئيس 70 عضواً آخرين. وأُرجئ الاقتراع في السويداء وأجزاء من الشمال الشرقي، ولم يفز إلا قليل من النساء وأبناء الأقليات بمقاعد.
+    source: https://www.aljazeera.com/news/2025/10/6/syria-declares-results-of-1st-parliamentary-poll-amid-inclusivity-concerns
+    checked: 2026-11-30
+
+  - date: 2025-10
+    title: 8 December becomes Liberation Day
+    title_ar: 8 كانون الأول يصبح يوم التحرير
+    detail: A presidential decree setting Syria's official holidays makes 8 December, the day the Assad government fell, a public holiday called Liberation Day.
+    detail_ar: مرسوم رئاسي يحدّد العطل الرسمية في سوريا يجعل 8 كانون الأول، يوم سقوط نظام الأسد، عطلة رسمية باسم يوم التحرير.
+    source: https://english.enabbaladi.net/archives/2025/10/syrian-president-defines-official-holidays/
+    checked: 2026-11-30
+
+  - date: 2025-12
+    title: The US repeals the Caesar Act
+    title_ar: الولايات المتحدة تلغي قانون قيصر
+    detail: Repeal of the 2019 Caesar Act sanctions law, without conditions, is part of the US defence bill signed into law in mid-December.
+    detail_ar: إلغاء قانون قيصر للعقوبات الصادر في 2019، دون شروط، ضمن قانون الدفاع الأمريكي الذي وُقّع في منتصف كانون الأول.
+    source: https://www.pbs.org/newshour/world/syria-welcomes-permanent-repeal-of-sweeping-u-s-sanctions-imposed-during-assad-regime
+    checked: 2026-11-30
+
+  - date: 2026-01-01
+    title: A new Syrian pound
+    title_ar: ليرة سورية جديدة
+    detail: New banknotes without the Assad portraits replace the old at 100 old pounds to 1 new pound. The president says removing zeros does not by itself fix the economy.
+    detail_ar: أوراق نقدية جديدة بلا صور آل الأسد تحلّ محلّ القديمة بسعر 100 ليرة قديمة لكل ليرة جديدة. ويقول الرئيس إن حذف الأصفار لا يصلح الاقتصاد بحدّ ذاته.
+    source: https://www.aljazeera.com/economy/2026/1/5/syrias-new-currency-removes-al-assad-family-images-seeks-to-boost-economy
+    checked: 2026-11-30
+
+  - date: 2026-08-24
+    title: Removed from the US list of state sponsors of terrorism
+    title_ar: الشطب من القائمة الأمريكية للدول الراعية للإرهاب
+    detail: Syria comes off the list it had been on since 1979, removing a major barrier to foreign investment.
+    detail_ar: سوريا تخرج من القائمة التي كانت عليها منذ 1979، فتزول عقبة كبرى أمام الاستثمار الأجنبي.
+    source: https://www.aljazeera.com/news/2026/8/24/us-removes-syria-from-state-sponsor-of-terrorism-list
+    checked: 2026-11-30

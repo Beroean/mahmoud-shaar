@@ -181,6 +181,17 @@ export function HistoryIcon({ className }: IconProps) {
   );
 }
 
+/** A line crossing a dashed divider: before and since. The Syria Recovery Tracker. */
+export function SinceIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M2.5 21h19" />
+      <path d="M12 3v15" strokeDasharray="2 2.2" />
+      <path d="m3.5 15 4-2.5 4.5 1.5 3-5 5.5 3" />
+    </LineIcon>
+  );
+}
+
 /** Vertical bars. Statistics. */
 export function StatsIcon({ className }: IconProps) {
   return (

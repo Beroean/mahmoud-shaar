@@ -244,6 +244,7 @@ const pages = {
   home: "index.html",
   explore: "explore/index.html",
   country: "country/index.html",
+  syria: "syria/index.html",
   shakkil: "shakkil/index.html",
   halab: "halab/index.html",
   arabiyyat: "arabiyyat/index.html",

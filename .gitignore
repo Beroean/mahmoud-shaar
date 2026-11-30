@@ -29,3 +29,5 @@ dist-ssr
 public/data/wdi
 public/data/wgi
 public/data/country
+# Generated at build time by npm run syria
+public/data/syria
