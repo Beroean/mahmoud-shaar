@@ -10,7 +10,8 @@
   source: akwa
   page: 991
   volume: ج٢
-  flag: 'answer may be wrong: OCR of the entry is garbled («لو يدوي اينار بالزلما نيد»); the meaning matches but the answer word نهق could not be confirmed.'draft
+  flag: 'answer may be wrong: OCR of the entry is garbled («لو يدوي اينار بالزلما نيد»); the meaning matches but the answer word نهق could not be confirmed.'
+  status: draft
 
 - id: xs0002
   kind: saying
@@ -20,7 +21,8 @@
   note: كاوف فلان فلانًا أي شاركه في العمل بثوره تحت نير واحد؛ فإن كان الأول مجنونًا فشريكه مجنون أيضًا.
   source: iryani
   page: 786
-  flag: 'answer may be wrong: Book (p. 99) has the variant «مجنون من ضاواه»; p. 786 says it is also told with كاوفه, so the answer is supported.'draft
+  flag: 'answer may be wrong: Book (p. 99) has the variant «مجنون من ضاواه»; p. 786 says it is also told with كاوفه, so the answer is supported.'
+  status: draft
 
 - id: xs0003
   kind: saying
@@ -1053,7 +1055,8 @@
   source: juhayman
   page: 61
   volume: ج٥
-  flag: 'answer may be wrong: Not the answer, but the prompt''s wording differs: the book''s index gives the saying as «فر من المطر ووقع تحت المرزام» (ووقع, not ووقف).'draft
+  flag: 'answer may be wrong: Not the answer, but the prompt''s wording differs: the book''s index gives the saying as «فر من المطر ووقع تحت المرزام» (ووقع, not ووقف).'
+  status: draft
 
 - id: xs0104
   kind: saying
@@ -1064,7 +1067,8 @@
   source: juhayman
   page: 25
   volume: ج٦
-  flag: 'answer may be wrong: The book gives this saying as «ترى التمني راس مال المفاليس» (ج٢); «كثر التمني» is a different saying, «كثر التمني مثل زراع طايه» (ج٦). The answer is right, but the prompt''s opening word differs from the book.'draft
+  flag: 'answer may be wrong: The book gives this saying as «ترى التمني راس مال المفاليس» (ج٢); «كثر التمني» is a different saying, «كثر التمني مثل زراع طايه» (ج٦). The answer is right, but the prompt''s opening word differs from the book.'
+  status: draft
 
 - id: xs0105
   kind: saying
@@ -3144,7 +3148,8 @@
   note: من لا هَمّ له يقضي وقته في ملاعبة القطة ومسحها، فيُعيَّر بذلك.
   source: iryani
   page: 309
-  flag: 'answer may be wrong: The book gives no explicit usage line under this saying; the answer''s wording sits in an OCR-merged passage just before it, so the link is likely but not certain.'draft
+  flag: 'answer may be wrong: The book gives no explicit usage line under this saying; the answer''s wording sits in an OCR-merged passage just before it, so the link is likely but not certain.'
+  status: draft
 
 - id: xu0023
   kind: usage
@@ -3154,7 +3159,8 @@
   note: أي تزيّن به وتباهَ، ولا تعتمد عليه في الحرب.
   source: iryani
   page: 174
-  flag: 'answer may be wrong: Could not confirm the answer: the book''s explanation is missing from the OCR text.'draft
+  flag: 'answer may be wrong: Could not confirm the answer: the book''s explanation is missing from the OCR text.'
+  status: draft
 
 - id: xu0024
   kind: usage
@@ -3164,7 +3170,8 @@
   note: شطّ الثوب أي مزّقه؛ فمن مزّق شيئًا بيده دفع ثمنه من جلده.
   source: iryani
   page: 491
-  flag: 'answer may be wrong: Could not confirm the answer: the usage line is missing from the OCR text.'draft
+  flag: 'answer may be wrong: Could not confirm the answer: the usage line is missing from the OCR text.'
+  status: draft
 
 - id: xu0025
   kind: usage
@@ -3704,7 +3711,8 @@
   note: يقال عن الشيء يبقى معروضًا لا يُشترى حتى يأتي من لا يُحسن الاختيار فيشتريه.
   source: amin
   page: 134
-  flag: 'answer may be wrong: Answer "الرديء يبقى حتى يشتريه غافل" may contradict the book, whose gloss starts "الشيء الجيد"; verify in the PDF.'draft
+  flag: 'answer may be wrong: Answer "الرديء يبقى حتى يشتريه غافل" may contradict the book, whose gloss starts "الشيء الجيد"; verify in the PDF.'
+  status: draft
 
 - id: xu0079
   kind: meaning
@@ -3724,7 +3732,8 @@
   note: أقول له إنه ثور، فيقول احلبه!
   source: zanin
   page: 69
-  flag: 'answer may be wrong: The book lists the near-identical variant «انقوله الثور يقولى احلبه» right after this one with the meaning «يضرب لمن يطلب المستحيل», which is one of the wrong options (لمن يطلب المستحيل).'draft
+  flag: 'answer may be wrong: The book lists the near-identical variant «انقوله الثور يقولى احلبه» right after this one with the meaning «يضرب لمن يطلب المستحيل», which is one of the wrong options (لمن يطلب المستحيل).'
+  status: draft
 
 - id: xu0081
   kind: usage
@@ -3734,7 +3743,8 @@
   note: 'المقصود عكس الظاهر: يده بعيدة عن جيبه.'
   source: zanin
   page: 72
-  flag: 'answer may be wrong: Minor: the book''s variant «القريبة ايده لجيبه» (p.~245) is glossed «يضرب للشخص الكريم أو للتهكم من البخيل», so the option «للكريم الذي يعطي بسرعة» is close to a book reading. The p.72 entry itself supports the answer.'draft
+  flag: 'answer may be wrong: Minor: the book''s variant «القريبة ايده لجيبه» (p.~245) is glossed «يضرب للشخص الكريم أو للتهكم من البخيل», so the option «للكريم الذي يعطي بسرعة» is close to a book reading. The p.72 entry itself supports the answer.'
+  status: draft
 
 - id: xu0082
   kind: meaning
@@ -4285,7 +4295,8 @@
   source: akwa
   page: 1201
   volume: ج٢
-  flag: 'answer may be wrong: The answer says «أجيره» where the book says the owner envies his شريك (partner); «شريكه» would match the book better.'draft
+  flag: 'answer may be wrong: The answer says «أجيره» where the book says the owner envies his شريك (partner); «شريكه» would match the book better.'
+  status: draft
 
 - id: xu0137
   kind: usage
@@ -4658,7 +4669,8 @@
   note: يعاتب به الأهل من لا يصيبهم منه إلا الشر، ولا ينالهم شيء من خيره.
   source: adimi
   page: 249
-  flag: 'answer may be wrong: The answer (he gives his good to strangers and his harm to his family) goes beyond the book, which says his good is confined to himself. The wording of the saying does imply ''others'', though.'draft
+  flag: 'answer may be wrong: The answer (he gives his good to strangers and his harm to his family) goes beyond the book, which says his good is confined to himself. The wording of the saying does imply ''others'', though.'
+  status: draft
 
 - id: xu0171
   kind: usage
@@ -4997,7 +5009,8 @@
   note: الضربة على جنب غيرك تبدو هيّنة كأنها على كومة تراب؛ يقال لمن يطمع فيما عند غيره ولا يراعي قدرته.
   source: adimi
   page: 59
-  flag: 'answer may be wrong: The answer (someone who makes light of others'' pain and shows no regard for it) only partly fits. The book''s usage is someone who covets or demands what others have without regard for their means.'draft
+  flag: 'answer may be wrong: The answer (someone who makes light of others'' pain and shows no regard for it) only partly fits. The book''s usage is someone who covets or demands what others have without regard for their means.'
+  status: draft
 
 - id: xu0203
   kind: usage
@@ -6530,7 +6543,8 @@
   source: abboudi_amthal
   page: 764
   volume: ج٢
-  flag: 'answer may be wrong: The book gives no usage, so the answer «لمن أصابه فزع شديد» is not confirmed by it.'draft
+  flag: 'answer may be wrong: The book gives no usage, so the answer «لمن أصابه فزع شديد» is not confirmed by it.'
+  status: draft
 
 - id: xu0355
   kind: usage
@@ -6541,7 +6555,8 @@
   source: abboudi_amthal
   page: 464
   volume: ج٢
-  flag: 'answer may be wrong: The book states no usage, so the answer «في ممازحة الغافل الذي يسأل عن الواضح» cannot be confirmed from it.'draft
+  flag: 'answer may be wrong: The book states no usage, so the answer «في ممازحة الغافل الذي يسأل عن الواضح» cannot be confirmed from it.'
+  status: draft
 
 - id: xu0356
   kind: usage
@@ -6552,7 +6567,8 @@
   source: abboudi_amthal
   page: 1618
   volume: ج٥
-  flag: 'answer may be wrong: The book presents it as a prayer to be granted reason even on loan; it does not state the usage «لمن أتى أمرا مخالفا للعقل» (the following line is OCR-garbled, so this is unconfirmed rather than wrong).'draft
+  flag: 'answer may be wrong: The book presents it as a prayer to be granted reason even on loan; it does not state the usage «لمن أتى أمرا مخالفا للعقل» (the following line is OCR-garbled, so this is unconfirmed rather than wrong).'
+  status: draft
 
 - id: xu0357
   kind: usage
@@ -6563,7 +6579,8 @@
   source: abboudi_amthal
   page: 1634
   volume: ج٥
-  flag: 'answer may be wrong: The book gives no usage; the answer «للمكان الواسع» is not stated in it.'draft
+  flag: 'answer may be wrong: The book gives no usage; the answer «للمكان الواسع» is not stated in it.'
+  status: draft
 
 - id: xu0358
   kind: usage
@@ -7636,7 +7653,8 @@
   note: «القطّوس» القط.
   source: mughniyya
   page: 301
-  flag: 'answer may be wrong: The entry «زي الفار والقطوس» (p. 301) has its explanation lost in the OCR, so the answer could not be checked; only the footnote القطوس = القط is legible.'draft
+  flag: 'answer may be wrong: The entry «زي الفار والقطوس» (p. 301) has its explanation lost in the OCR, so the answer could not be checked; only the footnote القطوس = القط is legible.'
+  status: draft
 
 - id: xu0460
   kind: usage
@@ -9073,7 +9091,8 @@
   note: كلمة من لغة الصبيان، أخذتها الدارجة كما هي من الأمازيغية «تيقّي».
   source: chafik
   page: 89
-  flag: 'answer may be wrong: Headword check only: the OCR reads the entry as «تيتي !» < «تيتي»; worth confirming against the PDF that the word is تيقّي and not تيتّي.'draft
+  flag: 'answer may be wrong: Headword check only: the OCR reads the entry as «تيتي !» < «تيتي»; worth confirming against the PDF that the word is تيقّي and not تيتّي.'
+  status: draft
 
 - id: xw0021
   kind: origin
@@ -9689,7 +9708,8 @@
   note: 'اللغز يلعب على الاسم: البيضة بيضاء اللون، فاسمها صفة جسمها.'
   source: khadousi
   page: 13
-  flag: 'answer may be wrong: Book''s answer for #15 is OCR-garbled («النيودية»); البيضة not confirmed.'draft
+  flag: 'answer may be wrong: Book''s answer for #15 is OCR-garbled («النيودية»); البيضة not confirmed.'
+  status: draft
 
 - id: xw0079
   kind: riddle
@@ -11344,7 +11364,8 @@
   source: qasimi
   page: 422
   volume: ج٢
-  flag: 'answer may be wrong: The book says the best حمّر is hard, shiny, reddish stone, ''and after it the fine kind, free of stones and earth, brought from Saida''. Saida may be the source of the second-grade kind (or of حمّر in general), not of the best kind as the prompt says.'draft
+  flag: 'answer may be wrong: The book says the best حمّر is hard, shiny, reddish stone, ''and after it the fine kind, free of stones and earth, brought from Saida''. Saida may be the source of the second-grade kind (or of حمّر in general), not of the best kind as the prompt says.'
+  status: draft
 
 - id: xw0239
   kind: custom
@@ -12462,7 +12483,8 @@
   note: النبات يشرب الماء ولا يأكل، ولا يخرج من بيضة ولا يولد من أم.
   source: bensalah_souf
   page: 25
-  flag: 'answer may be wrong: Text is garbled; the answer key contains الشجرة, which may be the book''s answer here rather than النبات (cannot map with certainty).'draft
+  flag: 'answer may be wrong: Text is garbled; the answer key contains الشجرة, which may be the book''s answer here rather than النبات (cannot map with certainty).'
+  status: draft
 
 - id: xw0342
   kind: riddle
@@ -12472,7 +12494,8 @@
   note: يدور المغزل الخشبي الجامد بين أصابع الغازلة العشرة.
   source: bensalah_souf
   page: 13
-  flag: 'answer may be wrong: Prompt reads «جواب الفيّت»; the book''s OCR reads «جواب الميّت».'draft
+  flag: 'answer may be wrong: Prompt reads «جواب الفيّت»; the book''s OCR reads «جواب الميّت».'
+  status: draft
 
 - id: xw0343
   kind: riddle
@@ -12482,7 +12505,8 @@
   note: الظل يرافق صاحبه في كل خطوة، ويغيب ويظهر بحسب الضوء.
   source: bensalah_souf
   page: 25
-  flag: 'answer may be wrong: Answer unverified; note ignores the water clue.'draft
+  flag: 'answer may be wrong: Answer unverified; note ignores the water clue.'
+  status: draft
 
 - id: xw0344
   kind: riddle
@@ -12492,7 +12516,8 @@
   note: يبدأ القمر هلالًا بطرفين كالقرنين، ثم يصير بدرًا مستديرًا، ثم يعود هلالًا في آخر الشهر.
   source: bensalah_souf
   page: 25
-  flag: 'answer may be wrong: ''Lives without horns'' contradicts الهلال as the answer; القمر fits the riddle and the note better.'draft
+  flag: 'answer may be wrong: ''Lives without horns'' contradicts الهلال as the answer; القمر fits the riddle and the note better.'
+  status: draft
 
 - id: xw0345
   kind: riddle
@@ -12503,7 +12528,8 @@
   note: رمضان ثلاثون يومًا، يُمنع فيها الطعام في النهار ويحلّ في الليل.
   source: bensalah_souf
   page: 16
-  flag: 'answer may be wrong: Prompt/hint: the book reads «إكملت بثلاثين» (completed thirty), not «إهلّت»; the hint glossing إهلّت is not from the book.'draft
+  flag: 'answer may be wrong: Prompt/hint: the book reads «إكملت بثلاثين» (completed thirty), not «إهلّت»; the hint glossing إهلّت is not from the book.'
+  status: draft
 
 - id: xw0346
   kind: riddle
@@ -12949,7 +12975,8 @@
   source: abboudi
   page: 468
   volume: ج١٠
-  flag: 'answer may be wrong: The only place the book explains it is a footnote whose OCR reads «أصلها: كم إيش؟» (glossed «ثم ماذا؟»); probably ثم إيش, but worth a look at the printed page.'draft
+  flag: 'answer may be wrong: The only place the book explains it is a footnote whose OCR reads «أصلها: كم إيش؟» (glossed «ثم ماذا؟»); probably ثم إيش, but worth a look at the printed page.'
+  status: draft
 
 - id: xw0390
   kind: root
@@ -13031,7 +13058,8 @@
   note: من الإنجليزية Plug، وهو قابس الكهرباء.
   source: qasim
   page: 127
-  flag: 'answer may be wrong: The book labels بلق (ار), i.e. a European loanword, without naming English; the answer الإنجليزية is a reasonable reading (plug) but is more specific than the book.'draft
+  flag: 'answer may be wrong: The book labels بلق (ار), i.e. a European loanword, without naming English; the answer الإنجليزية is a reasonable reading (plug) but is more specific than the book.'
+  status: draft
 
 - id: xw0397
   kind: origin
@@ -13426,7 +13454,8 @@
   note: هي أكبر الصواني، يبلغ قطرها نحو عشرة أقدام، تُنصب إذا كثر أفراد الأسرة أو الضيوف، ويجلسون حولها على «التختة» أو «المندر».
   source: hijiyya
   page: 83
-  flag: 'answer may be wrong: The diameter figure is unclear in the OCR (''حوالي ٠٠ اقدام''); ''ten feet'' could not be confirmed.'draft
+  flag: 'answer may be wrong: The diameter figure is unclear in the OCR (''حوالي ٠٠ اقدام''); ''ten feet'' could not be confirmed.'
+  status: draft
 
 - id: xw0433
   kind: custom
@@ -13446,7 +13475,8 @@
   note: كان الأزعرتي في الغالب هو نفسه الحلاق الذي حلق رأس الولد، ويلبس لفّة رأس خاصة وشروالًا أسود.
   source: hijiyya
   page: 51
-  flag: 'answer may be wrong: The book''s footnote says Zaʿrat is a ''Turkish town located in northern Iraq'', which is self-contradictory; the answer follows the book but the geography is doubtful.'draft
+  flag: 'answer may be wrong: The book''s footnote says Zaʿrat is a ''Turkish town located in northern Iraq'', which is self-contradictory; the answer follows the book but the geography is doubtful.'
+  status: draft
 
 - id: xw0435
   kind: custom
@@ -14526,7 +14556,8 @@
   note: لأنهم يتفاءلون باللون الأخضر، فيحرصون على أن يكون أول ما يُدخلونه البيت الجديد شيئًا أخضر.
   source: amin
   page: 359
-  flag: 'answer may be wrong: The book does not say they carried chard (سلق); "سلقًا أخضر" is part of the new-house prayer, and the custom is to enter first with "something green". The question/answer conflate the two.'draft
+  flag: 'answer may be wrong: The book does not say they carried chard (سلق); "سلقًا أخضر" is part of the new-house prayer, and the custom is to enter first with "something green". The question/answer conflate the two.'
+  status: draft
 
 - id: xw0543
   kind: custom
@@ -14979,7 +15010,8 @@
   note: الجَدْم العضّ، وهو كالكَدْم القاموسي؛ ويظن الإرياني أن الكاف تنشأ في بعض الكلمات حين ينطق أهل الجيم المعطّشة جيمَ غيرهم كافًا.
   source: iryani
   page: 128
-  flag: 'answer may be wrong: The book calls جدم ''like'' classical كدم and suggests the kaf may come from the jim, so كدم as the ''root'' is a loose fit.'draft
+  flag: 'answer may be wrong: The book calls جدم ''like'' classical كدم and suggests the kaf may come from the jim, so كدم as the ''root'' is a loose fit.'
+  status: draft
 
 - id: xw0588
   kind: custom

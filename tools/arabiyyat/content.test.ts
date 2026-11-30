@@ -3,16 +3,27 @@
  * borrowed from حلبيّات' spares must never be played in Halab too, and the days must keep
  * coming after the last one (they wrap around; `npm run runway` warns ahead).
  */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { splitDays, storeOf } from "../../src/lib/dayStore";
 import { loadDays as loadHalab } from "../halab/content";
-import { loadDays } from "./content";
+import { CONTENT_DIR, loadDays } from "./content";
 
 describe("content/arabiyyat", () => {
   const { days, errors, counts, halabIds } = loadDays();
 
   it("has no invalid items", () => {
     expect(errors).toEqual([]);
+  });
+
+  // The build doesn't read spares.yaml, so nothing else would notice it breaking before someone
+  // moves spares into the lists (npm run runway suggests it when days run low).
+  it("keeps spares.yaml readable, every spare with an id and a status", () => {
+    const spares = parseYaml(readFileSync(resolve(CONTENT_DIR, "spares.yaml"), "utf8")) as { id?: string; status?: string }[];
+    expect(spares.length).toBeGreaterThan(0);
+    expect(spares.filter((s) => !s.id || !s.status)).toEqual([]);
   });
 
   it("has days, each with a saying, a usage or meaning, and a wildcard", () => {
