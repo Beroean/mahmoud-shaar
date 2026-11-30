@@ -3,6 +3,25 @@
 @import "@fontsource/ibm-plex-mono/300.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 
+/*
+ * Amiri, for Arabic only. @fontsource's own Amiri stylesheet has no unicode-range, so Amiri also
+ * drew the parentheses in Arabic text, and Amiri's parentheses come out facing the wrong way in
+ * right-to-left text: «السباعي )اللي انولد بسبع شهور) بيكون». Limited to the Arabic blocks
+ * (letters, harakat, Arabic-Indic digits, Arabic punctuation and the direction marks), Amiri
+ * leaves parentheses, Latin letters and other punctuation to the next font in font-naskh's stack,
+ * which draws them correctly. The file is only downloaded when Arabic text is on the page.
+ */
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("../../node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2") format("woff2"),
+    url("../../node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff") format("woff");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
