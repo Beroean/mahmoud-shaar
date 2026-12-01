@@ -7,6 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { DallahIcon, HelpIcon } from "../../components/icons";
 import { SiteLayout } from "../../components/SiteLayout";
 import { trackEvent } from "../../lib/analytics";
+import { useFeedbackDetails } from "../../lib/feedback";
 import { type DayStore, dayStore } from "../../lib/dayStore";
 import { loadArchive } from "../../lib/archive";
 import { ArchiveBanner } from "../../components/ArchiveBanner";
@@ -490,6 +491,19 @@ export default function Arabiyyat() {
   const [store, setStore] = useState<DayStore<Day> | null>(null);
   const [sources, setSources] = useState<Source[]>([]);
   const [session, setSession] = useState<Session | null>(null);
+  useFeedbackDetails(
+    session
+      ? {
+          Day: session.day.number,
+          Mode: { daily: "today's game", archive: "a past day, from the archive", preview: "preview" }[session.mode],
+          Progress:
+            session.round >= session.day.rounds.length
+              ? `finished, on the summary`
+              : `on round ${session.round + 1} of ${session.day.rounds.length}`,
+          Answered: `${session.picks.filter((p) => p !== null).length} of ${session.day.rounds.length}`,
+        }
+      : {},
+  );
   const [error, setError] = useState<string | null>(null);
   const [help, setHelp] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);

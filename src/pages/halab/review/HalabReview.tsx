@@ -202,7 +202,7 @@ export default function HalabReview() {
   const count = (f: Filter) => (items ?? []).filter((it) => matches(it, f, "")).length;
 
   return (
-    <div className="font-[system-ui,'Segoe_UI',Tahoma,sans-serif] min-h-screen">
+    <div className="font-[system-ui,'Segoe_UI',Tahoma,sans-serif] min-h-screen pb-16">
       <header className="sticky top-0 z-10 bg-ink/95 backdrop-blur border-b border-paper/10 px-6 py-4 flex flex-wrap items-center gap-4">
         <h1 className="font-naskh text-2xl text-gold">مراجعة حلبيّات</h1>
         <nav className="flex gap-1">

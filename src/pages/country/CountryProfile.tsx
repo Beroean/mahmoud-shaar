@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { HomeLink, Overline, SiteLayout } from "../../components/SiteLayout";
 import { ChevronIcon } from "../../components/icons";
 import { Linked } from "../explore/IndicatorNotes";
+import { useFeedbackDetails } from "../../lib/feedback";
 import { DATASET_NAMES, GROUPS, MEASURES, type DatasetKey, type Measure, formatValue, worldBankUrl } from "./basket";
 import {
   MIN_SPAN,
@@ -377,6 +378,7 @@ export default function CountryProfile() {
   }, []);
 
   const country = index?.countries.find((c) => c.id === code) ?? null;
+  useFeedbackDetails({ Country: country ? `${country.name} (${country.id})` : code || "none chosen yet" });
   const countryId = country?.id;
   useEffect(() => {
     if (!countryId) return;

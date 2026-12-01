@@ -17,6 +17,7 @@ import { TimeSeriesView } from "./TimeSeriesView";
 import { type IndicatorAbout, IndicatorNotes } from "./IndicatorNotes";
 import { ExploreIntro } from "./ExploreIntro";
 import { markIntroSeen, shouldPlayIntro } from "../../lib/introOnce";
+import { useFeedbackDetails } from "../../lib/feedback";
 
 ChartJS.register(
   CategoryScale,
@@ -248,6 +249,11 @@ function Explorer({ dataset, onDataset }: { dataset: Dataset; onDataset: (key: s
   /** Countries on the time chart; null until the user changes them (then the top of the ranking). */
   const [picked, setPicked] = useState<ChartLine[] | null>(linked.lines);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  useFeedbackDetails({
+    Dataset: dataset.name,
+    Indicator: selectedIndicator ? `${selectedIndicator.name} (${selectedIndicator.id})` : "none chosen yet",
+    View: { bar: "ranking", time: "over time", table: "table" }[viewMode],
+  });
 
   // Load indicator list on mount
   useEffect(() => {
