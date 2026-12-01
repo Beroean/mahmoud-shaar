@@ -7,7 +7,7 @@
 import { useEffect } from "react";
 
 /** Where feedback goes. */
-export const FEEDBACK_EMAIL = "FEEDBACK_ADDRESS";
+export const FEEDBACK_EMAIL = "m.shaar94@gmail.com";
 
 /** Extra details a page adds to the email, as label → value. Empty values are left out. */
 export type FeedbackDetails = Record<string, string | number | null | undefined>;
