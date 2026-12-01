@@ -2,6 +2,7 @@ import { type ReactNode, useCallback, useEffect, useReducer, useState } from "re
 import { FlagIcon, HelpIcon, StatsIcon } from "../../components/icons";
 import { SiteLayout } from "../../components/SiteLayout";
 import { trackEvent } from "../../lib/analytics";
+import { useFeedbackDetails } from "../../lib/feedback";
 import { type DayStore, dayStore } from "../../lib/dayStore";
 import { loadArchive, recordArchiveDay } from "../../lib/archive";
 import { ArchiveBanner } from "../../components/ArchiveBanner";
@@ -49,6 +50,22 @@ interface Session {
 }
 
 let sessionIds = 0;
+
+/** What the feedback email says about the game being played. */
+function feedbackDetails(s: Session) {
+  const done = s.progress.filter((r) => r.status !== "playing").length;
+  const won = s.progress.filter((r) => r.status === "won").length;
+  const n = s.rounds.length;
+  return {
+    Day: s.number,
+    Mode: s.mode === "archive" ? "a past day, from the archive" : "today's puzzle",
+    Sentence: n > 1 ? `${s.round + 1} of ${n}` : undefined,
+    Progress:
+      done === n
+        ? `finished, ${won} of ${n} solved`
+        : `in progress, ${s.progress[s.round]?.attempts.length ?? 0} guesses on this sentence`,
+  };
+}
 
 function compile(src: PuzzleSource): Puzzle {
   const { puzzle, errors } = compilePuzzle(src);
@@ -360,6 +377,7 @@ export default function Shakkil() {
   useEffect(() => {
     if (intro) markIntroSeen(INTRO_KEY);
   }, [intro]);
+  useFeedbackDetails(session ? feedbackDetails(session) : { Day: waiting ? "today's puzzle isn't out yet" : undefined });
 
   /** Today's game, or the past day in ?day=N. */
   async function show(days: DayStore<PuzzleSource>) {

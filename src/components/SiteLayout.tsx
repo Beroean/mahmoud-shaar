@@ -21,7 +21,7 @@ const backdropMask =
 /** Shared page chrome: star-pattern backdrop, top bar, optional footer. */
 export function SiteLayout({ headerStart, headerEnd, children, footer }: Props) {
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden pb-16">
       <div
         aria-hidden
         className="fixed inset-0 pointer-events-none opacity-[0.16] bg-[position:center_top] bg-[length:160px_277px] sm:bg-[length:220px_381px]"
