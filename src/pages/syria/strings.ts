@@ -54,9 +54,6 @@ export interface Strings {
   touchChart: string;
   chartFall: string;
   chartAria: (label: string, from: string, to: string) => string;
-  timelineHeading: string;
-  timelineNote: string;
-  eventSource: string;
   sourcesHeading: string;
   sourcesNote: string;
   statusCurated: string;
@@ -133,10 +130,6 @@ const EN: Strings = {
   touchChart: "touch the chart to read any figure",
   chartFall: "8 Dec 2024",
   chartAria: (label, from, to) => `${label}, ${from} to ${to}. The figures are listed in the table below.`,
-  timelineHeading: "What happened",
-  timelineNote:
-    "Events that no data feed records, entered by hand from published reports. They are listed whether they moved things forward or back, and are not counted above.",
-  eventSource: "Source",
   sourcesHeading: "Sources",
   sourcesNote: "Downloaded each night. If a download fails, the last good figures are kept and marked as not refreshed.",
   statusCurated: "entered by hand; each figure shows when it was last checked",
@@ -236,10 +229,6 @@ const AR: Strings = {
   touchChart: "المس الرسم لقراءة أي رقم",
   chartFall: arDigits("8 كانون الأول 2024"),
   chartAria: (label, from, to) => `${label}، من ${from} إلى ${to}. الأرقام مدرجة في الجدول أدناه.`,
-  timelineHeading: "ما الذي حدث",
-  timelineNote:
-    "أحداث لا يسجّلها أي مصدر بيانات، أُدخلت يدوياً من تقارير منشورة. تُذكر سواء دفعت الأمور إلى الأمام أو إلى الوراء، ولا تُحسب في العدّ أعلاه.",
-  eventSource: "المصدر",
   sourcesHeading: "المصادر",
   sourcesNote: "تُنزَّل كل ليلة. إذا فشل تنزيلٌ تُبقى آخر أرقام سليمة وتُعلَّم بأنها لم تُحدَّث.",
   statusCurated: "مُدخلة يدوياً؛ يظهر مع كل رقم تاريخ آخر مراجعة",

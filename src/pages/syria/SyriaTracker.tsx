@@ -5,7 +5,7 @@ import { INDICATORS_AR, SOURCES_AR, THEMES_AR } from "./ar";
 import { Chart, Sparkline } from "./Chart";
 import type { CuratedNote, FeedStatus, SyriaData } from "./data";
 import { LOCALE, type Lang, applyLang, digits, initialLang } from "./i18n";
-import { FALL, INDICATORS, SOURCES, THEMES, type FeedKey, type Indicator, type SourceKey, formatValue } from "./indicators";
+import { INDICATORS, SOURCES, THEMES, type FeedKey, type Indicator, type SourceKey, formatValue } from "./indicators";
 import {
   BASE_FROM,
   BASE_TO,
@@ -438,7 +438,6 @@ export default function SyriaTracker() {
               );
             })}
 
-            <Timeline events={data.events} lang={lang} />
             <Freshness feeds={data.feeds} lang={lang} />
           </div>
         )}
@@ -446,42 +445,6 @@ export default function SyriaTracker() {
         <Method lang={lang} />
       </main>
     </SiteLayout>
-  );
-}
-
-// ─── Events ───────────────────────────────────────────────────────────────────
-
-function Timeline({ events, lang }: { events: SyriaData["events"]; lang: Lang }) {
-  const s = STRINGS[lang];
-  return (
-    <section className="mt-14 mb-10">
-      <h2 className="font-serif text-2xl text-paper mb-2">{s.timelineHeading}</h2>
-      <p className="text-xs text-paper/40 leading-relaxed mb-6">{s.timelineNote}</p>
-      <ol className="relative border-s border-paper/15 ms-1.5 space-y-6">
-        {events.map((e) => {
-          // The build requires the Arabic; English stands in if an older data file lacks it.
-          const title = lang === "ar" && e.title_ar ? digits(lang, e.title_ar) : e.title;
-          const detail = lang === "ar" && e.detail_ar ? digits(lang, e.detail_ar) : e.detail;
-          return (
-            <li key={`${e.date}-${e.title}`} className="ps-5 relative">
-              <span
-                className={`absolute -start-[5px] top-1.5 w-[9px] h-[9px] rounded-full ${e.date.startsWith(FALL) ? "bg-gold" : "bg-paper/40"}`}
-                aria-hidden
-              />
-              <p className="text-xs tracking-widest uppercase text-gold/70 tabular-nums">{dateText(e.date, lang)}</p>
-              <h3 className="text-sm text-paper/90 mt-0.5">{title}</h3>
-              {detail && <p className="text-xs text-paper/55 leading-relaxed mt-1">{detail}</p>}
-              <p className="text-xs mt-1">
-                <a href={e.source} target="_blank" rel="noreferrer" className="text-gold/60 hover:text-gold underline">
-                  {s.eventSource}
-                </a>
-                <span className="text-paper/30"> · {s.checked(date(e.checked, lang))}</span>
-              </p>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
   );
 }
 

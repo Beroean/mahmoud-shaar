@@ -15,7 +15,8 @@
 #   source    https link to the publisher's page or a report quoting it
 #   checked   when someone last checked the value against the source, YYYY-MM-DD
 #
-# events: shown on the timeline, oldest first. List setbacks as readily as steps forward.
+# events: dated events, oldest first, checked like the figures. Not shown on the page (the timeline
+#           was dropped as adding little); kept for reference. List setbacks as readily as steps forward.
 #   date      YYYY-MM-DD, or YYYY-MM when reports disagree on the day
 #   title, title_ar, detail and detail_ar (optional, together), source, checked: as above
 
