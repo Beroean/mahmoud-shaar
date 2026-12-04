@@ -164,16 +164,7 @@ export function ResultModal({
       </p>
       <Answer words={variant.words} />
       <h3 className="text-sm text-paper/60 mt-6 mb-2">الإعراب</h3>
-      <dl className="space-y-2 mb-4">
-        {variant.words.map((w, k) => (
-          <div key={k} className="flex gap-3 items-baseline">
-            <dt className="font-naskh text-xl text-gold shrink-0">
-              {wordToString(w)}
-            </dt>
-            <dd className="text-sm text-paper/80 leading-relaxed">{puzzle.irab[k]}</dd>
-          </div>
-        ))}
-      </dl>
+      <Irab words={variant.words} irab={puzzle.irab} className="space-y-2 mb-4" />
       <Credit puzzle={puzzle} />
       <div className="flex flex-wrap gap-3 items-center">
         {!daily && (
@@ -204,6 +195,20 @@ export function ResultModal({
         </p>
       )}
     </Modal>
+  );
+}
+
+/** Word-by-word i'rab of the sentence as the player was graded against (its matched variant). */
+export function Irab({ words, irab, className = "space-y-2" }: { words: Word[]; irab: string[]; className?: string }) {
+  return (
+    <dl className={className}>
+      {words.map((w, k) => (
+        <div key={k} className="flex gap-3 items-baseline">
+          <dt className="font-naskh text-xl text-gold shrink-0">{wordToString(w)}</dt>
+          <dd className="text-sm text-paper/80 leading-relaxed">{irab[k]}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -297,14 +302,7 @@ export function DayResultModal({
               <Answer words={variant.words} />
               <details className="mt-2">
                 <summary className="cursor-pointer text-sm text-paper/60 hover:text-paper">الإعراب</summary>
-                <dl className="space-y-2 mt-3">
-                  {variant.words.map((w, k) => (
-                    <div key={k} className="flex gap-3 items-baseline">
-                      <dt className="font-naskh text-xl text-gold shrink-0">{wordToString(w)}</dt>
-                      <dd className="text-sm text-paper/80 leading-relaxed">{puzzle.irab[k]}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <Irab words={variant.words} irab={puzzle.irab} className="space-y-2 mt-3" />
               </details>
               <div className="mt-2">
                 <Credit puzzle={puzzle} />
