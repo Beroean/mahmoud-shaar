@@ -19,7 +19,7 @@ import { Board } from "./ui/Board";
 import { Keyboard } from "./ui/Keyboard";
 import { LevelBadge } from "./ui/LevelBadge";
 import { LEVEL_NAMES } from "./ui/styles";
-import { DayResultModal, HelpModal, ResultModal, StatsModal } from "./ui/Modals";
+import { DayResultModal, HelpModal, Irab, ResultModal, StatsModal } from "./ui/Modals";
 import { ShakkilIntro } from "./ui/ShakkilIntro";
 import { useKeyboard } from "./ui/useKeyboard";
 
@@ -205,6 +205,13 @@ function Game({
   const mark = state.cursor ? state.current[state.cursor.w][state.cursor.i] : null;
   const remaining = MAX_ATTEMPTS - state.attempts.length;
   const answer = puzzle.variants[state.results[state.results.length - 1]?.variant ?? 0]?.words ?? puzzle.words;
+  // On three-sentence days each sentence's i'rab shows as soon as it's done (and again in the day's summary).
+  const irab = finished && multi && (
+    <section className="mt-8 rounded-xl border border-paper/10 p-4 text-start" aria-label="الإعراب">
+      <h2 className="text-sm text-paper/60 mb-3">الإعراب</h2>
+      <Irab words={answer} irab={puzzle.irab} />
+    </section>
+  );
 
   return (
     <>
@@ -260,6 +267,7 @@ function Game({
           {state.status !== "won" && (
             <p className="font-naskh text-3xl leading-[2] text-emerald-200">{sentenceToString(answer)}</p>
           )}
+          {irab}
           <button
             type="button"
             onClick={onNext}
@@ -269,6 +277,8 @@ function Game({
           </button>
         </div>
       )}
+
+      {isLast && irab}
 
       {finished && (!multi || isLast) && (
         <div className="mt-8 flex justify-center">
