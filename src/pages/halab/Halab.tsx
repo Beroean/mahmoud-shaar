@@ -144,14 +144,14 @@ function RoundCard({
               ? "border-emerald-400/70 bg-emerald-500/15 text-emerald-100"
               : isPicked
                 ? "border-rose-400/70 bg-rose-500/15 text-rose-100"
-                : "border-paper/10 text-paper/35";
+                : "border-paper/10 text-paper/55";
           return (
             <button
               key={c}
               type="button"
               disabled={answered}
               onClick={() => onPick(c)}
-              className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-start font-naskh text-xl transition-colors ${tone}`}
+              className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-start font-naskh font-bold text-xl transition-colors ${tone}`}
             >
               <span className="text-xs font-mono text-paper/35 w-4 shrink-0">{toArabicDigits(i + 1)}</span>
               <span className="flex-1">{c}</span>
