@@ -9,7 +9,8 @@
  * right-to-left text: «السباعي )اللي انولد بسبع شهور) بيكون». Limited to the Arabic blocks
  * (letters, harakat, Arabic-Indic digits, Arabic punctuation and the direction marks), Amiri
  * leaves parentheses, Latin letters and other punctuation to the next font in font-naskh's stack,
- * which draws them correctly. The file is only downloaded when Arabic text is on the page.
+ * which draws them correctly. The files are only downloaded when Arabic text in that weight is on
+ * the page. The bold weight is for حلبيّات' answer choices.
  */
 @font-face {
   font-family: "Amiri";
@@ -19,6 +20,17 @@
   src:
     url("../../node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2") format("woff2"),
     url("../../node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff") format("woff");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url("../../node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2") format("woff2"),
+    url("../../node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff") format("woff");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 
