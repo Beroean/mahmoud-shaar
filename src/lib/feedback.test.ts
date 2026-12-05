@@ -47,7 +47,7 @@ describe("feedbackHref", () => {
   it("writes the email in Arabic on Arabic pages", () => {
     const m = parse(feedbackHref({ ...base, path: "/syria/", lang: "ar", details: {} }));
     expect(m.subject).toBe("ملاحظات: Syria Recovery Tracker");
-    expect(m.body.startsWith("مرحبا محمود،")).toBe(true);
+    expect(m.body.startsWith("مرحباً محمود،")).toBe(true);
     expect(m.body).toContain("Language: Arabic");
   });
 
