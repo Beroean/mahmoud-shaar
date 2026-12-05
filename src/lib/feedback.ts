@@ -85,14 +85,20 @@ const TEXT = {
   en: {
     subject: "Feedback",
     greeting: "Hi Mahmoud,",
-    prompts: ["What would you like to tell me?", "If something looked wrong, what did you expect to see?"],
+    prompts: [
+      "[Replace this line with what you'd like to tell me.]",
+      "[If something looked wrong, replace this line with what you expected to see. Otherwise, delete it.]",
+    ],
     detailsHeading: "Details, added automatically (delete anything you'd rather not share):",
   },
   ar: {
     subject: "ملاحظات",
-    greeting: "مرحبا محمود،",
-    prompts: ["شو حابب تقلّي؟", "إذا في شي طلع غلط، شو كنت متوقّع تشوف؟"],
-    detailsHeading: "تفاصيل أُضيفت تلقائياً (احذف أي شي ما بدّك تشاركه):",
+    greeting: "مرحباً محمود،",
+    prompts: [
+      "[اكتب ملاحظتك هنا مكان هذا السطر.]",
+      "[إن ظهر لك خطأ، فاكتب مكان هذا السطر ما كنت تتوقّع أن تراه، وإلّا فاحذفه.]",
+    ],
+    detailsHeading: "تفاصيل أُضيفت تلقائياً (احذف منها ما لا تريد مشاركته):",
   },
 };
 
