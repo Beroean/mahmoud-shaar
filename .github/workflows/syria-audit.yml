@@ -47,12 +47,16 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          prompt: Reply with the single word OK and nothing else.
-          claude_args: --model claude-sonnet-5-5 --max-turns 1
+          prompt: Reply with the single word OK and nothing else. Do not use any tools.
+          # The same arguments as the audit's Claude step, so this tests that too.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,Bash(npm run syria:*),Bash(npm run lint),Bash(npx tsc -b),Bash(npx vitest run:*)"
       - name: What Claude said
-        if: always() && steps.claude.outputs.execution_file != ''
+        if: always()
         env:
-          FILE: ${{ steps.claude.outputs.execution_file }}
+          FILE: ${{ steps.claude.outputs.execution_file || format('{0}/claude-execution-output.json', runner.temp) }}
         run: |
           jq -r '(if type == "array" then .[] else . end) | select(.type == "result") | "is_error: \(.is_error)", "result: \(.result // "(none)")"' "$FILE"
 
@@ -129,9 +133,9 @@ jobs:
       # The action hides Claude's messages from the log; on a failure, show its final one (an API or
       # sign-in error, typically), which says nothing about the repository's secrets.
       - name: Why Claude failed
-        if: failure() && steps.claude.outcome == 'failure' && steps.claude.outputs.execution_file != ''
+        if: failure() && steps.claude.outcome == 'failure'
         env:
-          FILE: ${{ steps.claude.outputs.execution_file }}
+          FILE: ${{ steps.claude.outputs.execution_file || format('{0}/claude-execution-output.json', runner.temp) }}
         run: |
           jq -r '(if type == "array" then .[] else . end) | select(.type == "result") | "is_error: \(.is_error), turns: \(.num_turns)", "result: \(.result // "(none)")"' "$FILE"
 
