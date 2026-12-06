@@ -16,7 +16,8 @@ export interface Strings {
   titleB: string;
   intro: (n: number) => string;
   asideLead: string;
-  asideRest: string;
+  /** Says whether any figures are entered by hand (only when an indicator's source is "curated"). */
+  asideRest: (handEntered: boolean) => string;
   asideRule: string;
   asideLink: string;
   notBuilt: string;
@@ -80,8 +81,10 @@ const EN: Strings = {
   intro: (n) =>
     `${n} measures of displacement, violence, prices, aid, governance and connectivity, each compared before and after 8 December 2024, when the Assad government fell. Syria now marks the day as Liberation Day.`,
   asideLead: "Every figure is its publisher's, named beside it.",
-  asideRest:
-    'Most are downloaded each night from UN agencies, the World Bank and research groups. A few, marked "hand-entered", have no data feed and are copied from published reports, with a link to each.',
+  asideRest: (handEntered) =>
+    handEntered
+      ? 'Most are downloaded each night from UN agencies, the World Bank, research groups and the publishers of indices. A few, marked "hand-entered", have no data feed and are copied from published reports, with a link to each.'
+      : "All are downloaded each night from UN agencies, the World Bank, research groups and the publishers of indices. None is typed in by hand.",
   asideRule:
     "The page reads each measure as better, worse or little changed by a fixed rule, shown with the measure. Things that got worse are counted and shown the same way as things that got better. It gives no overall score.",
   asideLink: "How it works and what it leaves out",
@@ -142,7 +145,7 @@ const EN: Strings = {
   method: [
     {
       title: "The figures are the publishers'",
-      body: "They come from UNHCR, OCHA, WFP, IOM, ACLED, UCDP, UN Comtrade, Cloudflare, V-Dem, Our World in Data and the World Bank, downloaded each night and copied without adjustment. The latest editions of three indices (Freedom House, Reporters Without Borders, Transparency International) are entered by hand from their publishers, since no feed carries them yet. Each series starts in 2000 or when its source begins, whichever is later. Where this page works something out (a food price index from WFP's prices, an exchange rate from its prices in pounds and dollars), the measure says how.",
+      body: "They come from UNHCR, OCHA, WFP, IOM, ACLED, UCDP, UN Comtrade, Cloudflare, V-Dem, Freedom House, Reporters Without Borders, Transparency International, Our World in Data and the World Bank, downloaded each night and copied without adjustment. Each series starts in 2000 or when its source begins, whichever is later. Where this page works something out (a food price index from WFP's prices, an exchange rate from its prices in pounds and dollars), the measure says how.",
     },
     {
       title: "The measures were chosen by this site",
@@ -177,8 +180,10 @@ const AR: Strings = {
       `${n} مقياساً للنزوح والعنف والأسعار والمساعدات والحكم والاتصال، يُقارَن كلٌّ منها قبل 8 كانون الأول 2024، يوم سقوط نظام الأسد، وبعده. وصار هذا اليوم عطلةً رسمية في سوريا باسم يوم التحرير.`,
     ),
   asideLead: "كل رقم لناشره، واسمه بجانبه.",
-  asideRest:
-    "يُنزَّل معظمها كل ليلة من وكالات الأمم المتحدة والبنك الدولي ومجموعات بحثية. وبعضها، المعلَّم بـ«مُدخَل يدوياً»، ليس له مصدر بيانات آلي، فيُنقل من تقارير منشورة مع رابط لكلٍّ منها.",
+  asideRest: (handEntered) =>
+    handEntered
+      ? "يُنزَّل معظمها كل ليلة من وكالات الأمم المتحدة والبنك الدولي ومجموعات بحثية وناشري المؤشرات. وبعضها، المعلَّم بـ«مُدخَل يدوياً»، ليس له مصدر بيانات آلي، فيُنقل من تقارير منشورة مع رابط لكلٍّ منها."
+      : "تُنزَّل كلها كل ليلة من وكالات الأمم المتحدة والبنك الدولي ومجموعات بحثية وناشري المؤشرات. ولا يُدخَل أيٌّ منها يدوياً.",
   asideRule:
     "تقرأ الصفحة كل مقياس على أنه أفضل أو أسوأ أو قليل التغيّر وفق قاعدة ثابتة تُعرض معه. وما ساء يُعدّ ويُعرض بالطريقة نفسها التي يُعرض بها ما تحسّن. ولا تعطي الصفحة أي درجة إجمالية.",
   asideLink: "كيف تعمل وما الذي تغفله",
@@ -242,7 +247,7 @@ const AR: Strings = {
     {
       title: "الأرقام أرقام ناشريها",
       body: arDigits(
-        "مصدرها المفوضية السامية لشؤون اللاجئين، وأوتشا، وبرنامج الأغذية العالمي، والمنظمة الدولية للهجرة، وأكليد، وبرنامج أوبسالا، وقاعدة بيانات الأمم المتحدة للتجارة، وكلاودفلير، ومعهد V-Dem، وموقع Our World in Data، والبنك الدولي، وتُنزَّل كل ليلة وتُنقل دون تعديل. أما أحدث إصدارات ثلاثة مؤشرات (فريدم هاوس، ومراسلون بلا حدود، ومنظمة الشفافية الدولية) فتُدخَل يدوياً من ناشريها، إذ لا يحملها أي مصدر آلي بعد. تبدأ كل سلسلة في 2000 أو حين يبدأ مصدرها، أيّهما أبعد. وحيث تستخرج الصفحة شيئاً بنفسها (مؤشر أسعار الغذاء من أسعار البرنامج، وسعر الصرف من أسعاره بالليرة والدولار) يذكر المقياس كيف.",
+        "مصدرها المفوضية السامية لشؤون اللاجئين، وأوتشا، وبرنامج الأغذية العالمي، والمنظمة الدولية للهجرة، وأكليد، وبرنامج أوبسالا، وقاعدة بيانات الأمم المتحدة للتجارة، وكلاودفلير، ومعهد V-Dem، وفريدم هاوس، ومراسلون بلا حدود، ومنظمة الشفافية الدولية، وموقع Our World in Data، والبنك الدولي، وتُنزَّل كل ليلة وتُنقل دون تعديل. تبدأ كل سلسلة في 2000 أو حين يبدأ مصدرها، أيّهما أبعد. وحيث تستخرج الصفحة شيئاً بنفسها (مؤشر أسعار الغذاء من أسعار البرنامج، وسعر الصرف من أسعاره بالليرة والدولار) يذكر المقياس كيف.",
       ),
     },
     {

@@ -14,27 +14,45 @@ export function scrub(text: string, env: Record<string, string | undefined> = pr
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** A non-2xx answer, with its status, so a feed can tell "not published yet" (404) from a failure. */
+export class HttpError extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 /**
- * GETs a URL as text. Retries twice on network errors, 429 and 5xx (waiting 2s, then 6s); any other
- * non-2xx status fails at once. The error names the host and status, never the query string, so a
- * key in the URL can't leak.
+ * GETs a URL. Retries twice on network errors, 429 and 5xx (waiting 2s, then 6s); any other non-2xx
+ * status fails at once, as an HttpError. The error names the host and path, never the query string,
+ * so a key in the URL can't leak.
  */
-export async function getText(url: string, headers: Record<string, string> = {}, timeoutMs = 120_000): Promise<string> {
+async function get(url: string, headers: Record<string, string>, timeoutMs: number): Promise<Response> {
   const host = new URL(url).host + new URL(url).pathname;
-  let last = "";
+  let last: Error = new Error(`no answer from ${host}`);
   for (const wait of [0, 2000, 6000]) {
     if (wait) await sleep(wait);
     try {
       const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
-      const body = await res.text();
-      if (res.ok) return body;
-      last = `HTTP ${res.status} from ${host}: ${scrub(body.slice(0, 160))}`;
+      if (res.ok) return res;
+      last = new HttpError(`HTTP ${res.status} from ${host}: ${scrub((await res.text()).slice(0, 160))}`, res.status);
       if (res.status !== 429 && res.status < 500) break;
     } catch (e) {
-      last = `${(e as Error).name} from ${host}: ${scrub((e as Error & { cause?: { code?: string } }).cause?.code ?? (e as Error).message)}`;
+      last = new Error(`${(e as Error).name} from ${host}: ${scrub((e as Error & { cause?: { code?: string } }).cause?.code ?? (e as Error).message)}`);
     }
   }
-  throw new Error(last);
+  throw last;
+}
+
+/** GETs a URL as text (see get). */
+export async function getText(url: string, headers: Record<string, string> = {}, timeoutMs = 120_000): Promise<string> {
+  return (await get(url, headers, timeoutMs)).text();
+}
+
+/** GETs a URL as bytes, for files such as spreadsheets (see get). */
+export async function getBytes(url: string, headers: Record<string, string> = {}, timeoutMs = 120_000): Promise<Buffer> {
+  return Buffer.from(await (await get(url, headers, timeoutMs)).arrayBuffer());
 }
 
 export async function getJson<T>(url: string, headers: Record<string, string> = {}): Promise<T> {

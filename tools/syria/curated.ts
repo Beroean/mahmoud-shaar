@@ -26,17 +26,20 @@ const isUrl = (s: unknown) => typeof s === "string" && /^https:\/\/\S+$/.test(s)
 /** YAML reads an unquoted 2025-01-01 as a Date; keep dates as plain strings either way. */
 const str = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : v === undefined || v === null ? v : String(v));
 
-export function checkCurated(doc: unknown, today: Date): Curated {
+/** The ids of the measures whose source is "curated" (none at present: every measure has a feed). */
+export const CURATED_IDS: ReadonlySet<string> = new Set(INDICATORS.filter((i) => i.source === "curated").map((i) => i.id));
+
+export function checkCurated(doc: unknown, today: Date, curatedIds: ReadonlySet<string> = CURATED_IDS): Curated {
   const out: Curated = { series: {}, notes: {}, events: [], errors: [], warnings: [] };
   const err = (m: string) => out.errors.push(m);
   const d = (doc ?? {}) as { series?: unknown; events?: unknown };
-  const curatedIds = new Set(INDICATORS.filter((i) => i.source === "curated").map((i) => i.id));
   const checkAge = (where: string, checked: string) => {
     const age = (today.getTime() - Date.parse(checked)) / 86_400_000;
     if (age > STALE_DAYS) out.warnings.push(`${where}: last checked ${checked}, over ${STALE_DAYS} days ago`);
   };
 
-  if (!d.series || typeof d.series !== "object") err("`series` must be a map of indicator id → figures");
+  if (d.series !== undefined && d.series !== null && (typeof d.series !== "object" || Array.isArray(d.series)))
+    err("`series` must be a map of indicator id → figures");
   for (const [id, entries] of Object.entries((d.series ?? {}) as Record<string, unknown>)) {
     if (!curatedIds.has(id)) err(`series.${id}: no curated indicator with that id in src/pages/syria/indicators.ts`);
     if (!Array.isArray(entries)) {
