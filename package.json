@@ -24,6 +24,7 @@
     "pattern": "tsx tools/pattern.ts",
     "wdi": "tsx tools/wdi/build.ts",
     "syria": "tsx --env-file-if-exists=.env.local tools/syria/build.ts",
+    "syria:audit": "tsx tools/syria/audit.ts",
     "harakat-glyphs": "tsx tools/harakat-glyphs.ts"
   },
   "dependencies": {

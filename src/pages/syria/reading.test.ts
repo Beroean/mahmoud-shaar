@@ -3,6 +3,7 @@ import { INDICATORS_AR, SOURCES_AR, THEMES_AR } from "./ar";
 import { arDigits, initialLang } from "./i18n";
 import { INDICATORS, SOURCES, THEMES, type Indicator, formatValue } from "./indicators";
 import { type Point, dateText, flatRuleText, readSince, sideText, tally } from "./reading";
+import { STRINGS } from "./strings";
 import { nextMonth } from "./time";
 
 const ind = (id: string) => INDICATORS.find((x) => x.id === id)!;
@@ -152,6 +153,20 @@ describe("Arabic", () => {
     expect(Object.keys(INDICATORS_AR).sort()).toEqual(INDICATORS.map((i) => i.id).sort());
     for (const t of THEMES) expect(THEMES_AR[t.key]).toBeTruthy();
     for (const k of Object.keys(SOURCES) as (keyof typeof SOURCES)[]) expect(SOURCES_AR[k].name).toBeTruthy();
+  });
+
+  // The weekly audit (tools/syria/audit.ts) lets Claude reword these sentences: this catches the
+  // slips a splice leaves behind, in either language.
+  it("spaces its sentences in both languages", () => {
+    const prose = [
+      ...INDICATORS.flatMap((i) => [i.basis, i.note ?? ""]),
+      ...Object.values(INDICATORS_AR).flatMap((t) => [t.basis, t.note ?? ""]),
+      ...(["en", "ar"] as const).flatMap((l) => [...STRINGS[l].method.map((m) => m.body), ...STRINGS[l].cannotTell]),
+    ].filter(Boolean);
+    for (const s of prose) {
+      expect(s, s).not.toMatch(/[.;:،؛!?»)][A-Za-zء-ي]/);
+      expect(s, s).not.toMatch(/ {2}| [.,;:،؛]|^\s|\s$/);
+    }
   });
 
   it("writes dates with Levantine months and Arabic-Indic digits", () => {
