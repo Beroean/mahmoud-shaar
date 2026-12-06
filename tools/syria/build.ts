@@ -25,6 +25,8 @@ import { fetchDtm } from "./sources/dtm";
 import { fetchHapi } from "./sources/hapi";
 import { fetchOwid } from "./sources/owid";
 import { fetchRadar } from "./sources/radar";
+import { fetchRsf } from "./sources/rsf";
+import { fetchTi } from "./sources/ti";
 import { fetchUcdp } from "./sources/ucdp";
 import { fetchUnhcr } from "./sources/unhcr";
 import { readWorldBank } from "./sources/worldbank";
@@ -52,6 +54,9 @@ export const FEEDS: Feed[] = [
   { key: "comtrade", needs: "COMTRADE_KEY", get: (env) => fetchComtrade(env.COMTRADE_KEY!) },
   { key: "radar", needs: "CF_RADAR_TOKEN", get: (env) => fetchRadar(env.CF_RADAR_TOKEN!) },
   { key: "owid", get: () => fetchOwid() },
+  // After owid: where both have a year, the publisher's own figure wins.
+  { key: "ti", get: () => fetchTi() },
+  { key: "rsf", get: () => fetchRsf() },
   { key: "worldbank", get: async () => readWorldBank(DATA) },
 ];
 
@@ -107,7 +112,8 @@ export async function build({ env = process.env as Env, only = null as string | 
       ? { status: { configured: true, ok: false, fetchedAt: readCache(feed.key)?.fetchedAt ?? null, stale: true, error: "not fetched in this build (--only)" }, series: readCache(feed.key)?.series ?? {} }
       : await runFeed(feed, env, now);
     feeds[feed.key] = run.status;
-    Object.assign(series, run.series);
+    // A later feed's figure wins on a date two feeds share (TI's own CPI over Our World in Data's).
+    for (const [id, pts] of Object.entries(run.series)) series[id] = overlay(series[id] ?? [], pts);
     const n = Object.values(run.series).reduce((s, p) => s + p.length, 0);
     console.log(`${feed.key.padEnd(10)} ${run.status.ok ? "ok   " : run.status.stale ? "STALE" : "FAIL "} ${n} figures${run.status.error ? `  (${run.status.error})` : ""}`);
   }

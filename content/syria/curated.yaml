@@ -20,48 +20,11 @@
 #   date      YYYY-MM-DD, or YYYY-MM when reports disagree on the day
 #   title, title_ar, detail and detail_ar (optional, together), source, checked: as above
 
-series:
-  fh-total:
-    - year: 2024
-      value: 5
-      label: Freedom in the World 2025
-      label_ar: الحرية في العالم 2025
-      source: https://freedomhouse.org/country/syria/freedom-world/2026
-      checked: 2026-11-30
-    - year: 2025
-      value: 10
-      label: Freedom in the World 2026
-      label_ar: الحرية في العالم 2026
-      source: https://freedomhouse.org/country/syria/freedom-world/2026
-      checked: 2026-11-30
-
-  rsf-rank:
-    - year: 2024
-      value: 177
-      label: World Press Freedom Index 2025
-      label_ar: التصنيف العالمي لحرية الصحافة 2025
-      source: https://english.enabbaladi.net/archives/2026/04/syria-advances-36-places-in-press-freedom-index/
-      checked: 2026-11-30
-    - year: 2025
-      value: 141
-      label: World Press Freedom Index 2026
-      label_ar: التصنيف العالمي لحرية الصحافة 2026
-      source: https://rsf.org/en/country/syria
-      checked: 2026-11-30
-
-  cpi:
-    - year: 2024
-      value: 12
-      label: Corruption Perceptions Index 2024
-      label_ar: مؤشر مدركات الفساد 2024
-      source: https://english.enabbaladi.net/archives/2026/02/syria-ranks-172nd-on-the-2025-corruption-perceptions-index/
-      checked: 2026-11-30
-    - year: 2025
-      value: 15
-      label: Corruption Perceptions Index 2025 (172nd of 182)
-      label_ar: مؤشر مدركات الفساد 2025 (المرتبة 172 من 182)
-      source: https://www.transparency.org/en/countries/syria
-      checked: 2026-11-30
+# No measure is entered by hand at present: Freedom House comes from Our World in Data, RSF and
+# Transparency International from their own files (tools/syria/sources/rsf.ts, ti.ts). To add one,
+# set its source to "curated" in indicators.ts and list its figures here; the page then shows the
+# "hand-entered" badge and says some figures are typed in.
+series: {}
 
 events:
   - date: 2024-12-08

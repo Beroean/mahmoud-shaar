@@ -6,6 +6,9 @@ import { months, parseComtrade } from "./sources/comtrade";
 import { parseDtm } from "./sources/dtm";
 import { parseConflict, parseFunding, parseNeeds } from "./sources/hapi";
 import { parseOwid, sumByYear } from "./sources/owid";
+import { parseRsf } from "./sources/rsf";
+import { findXlsx, parseCpiSheets } from "./sources/ti";
+import { column, parseSheet, unescapeXml } from "./xlsx";
 import { splice, toWeekly, windows } from "./sources/radar";
 import { parseUnhcr } from "./sources/unhcr";
 import { STAPLES, parseWfp } from "./sources/wfp";
@@ -218,5 +221,59 @@ describe("World Bank", () => {
     expect(s["SP.POP.TOTL"]).toEqual([["2024", 24.6e6], ["2025", 25.6e6]]);
     expect(s["GOV_WGI_VA.SC"]).toEqual([]);
     expect(s).not.toHaveProperty("SH.DYN.MORT");
+  });
+});
+
+describe("RSF", () => {
+  it("reads Syria's rank from the layout used up to 2021", () => {
+    const csv = "﻿Year (N);ISO;Rank N;Score N;Country_EN\n2021;FRA;34;22,6;France\n2021;SYR;173;29,37;Syrian Arab Republic\n";
+    expect(parseRsf(csv)).toBe(173);
+  });
+  it("reads it from the layout used since 2022, not last year's rank", () => {
+    const csv = "﻿ISO;Score 2026;Rank;Political Context;Rank_Pol;Country_EN;Rank N-1\nSYR;39,44;141;40,74;103;Syria;177\n";
+    expect(parseRsf(csv)).toBe(141);
+  });
+  it("gives null when Syria is missing, and fails on an unknown layout", () => {
+    expect(parseRsf("ISO;Rank\nFRA;25\n")).toBeNull();
+    expect(() => parseRsf("Country;Position\nSyria;141\n")).toThrow(/no ISO or Rank column/);
+  });
+});
+
+describe("Transparency International", () => {
+  it("finds the results spreadsheet linked from an edition's page", () => {
+    const html = `<a href="https://images.transparencycdn.org/images/CPI2023_Global_Results__Trends.xlsx">x</a>
+      <a href="https://images.transparencycdn.org/images/CPI2024-Results-and-trends.xlsx">Download</a>`;
+    expect(findXlsx(html, 2024)).toBe("https://images.transparencycdn.org/images/CPI2024-Results-and-trends.xlsx");
+    expect(findXlsx("<p>no file</p>", 2024)).toBeNull();
+  });
+  it("reads Syria's score for the edition from the sheet that has it", () => {
+    const notes = [["About this file"], ["Embargoed"]];
+    const results = [
+      ["Corruption Perceptions Index 2025"],
+      [],
+      ["Country / Territory", "ISO3", "Region", "CPI 2025 score", "Rank", "Standard error 2025"],
+      ["Denmark", "DNK", "WE/EU", "89", "1", "1.88"],
+      ["Syria", "SYR", "MENA", "15", "172", "2.52"],
+    ];
+    expect(parseCpiSheets([notes, results], 2025)).toBe(15);
+    expect(parseCpiSheets([results], 2026)).toBeNull();
+  });
+});
+
+describe("xlsx", () => {
+  it("turns column letters into indices", () => {
+    expect([column("A"), column("Z"), column("AA"), column("AB")]).toEqual([0, 25, 26, 27]);
+  });
+  it("reads shared, inline and number cells into rows, leaving gaps empty", () => {
+    const xml =
+      '<sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1" t="inlineStr"><is><t>R&amp;D</t></is></c></row>' +
+      '<row r="2"><c r="B2"><v>15</v></c><c r="C2" s="3"/></row></sheetData>';
+    expect(parseSheet(xml, ["Syria"])).toEqual([
+      ["Syria", "", "R&D"],
+      ["", "15", ""],
+    ]);
+  });
+  it("decodes XML entities", () => {
+    expect(unescapeXml("a &lt;b&gt; &#233; &#x41; &quot;")).toBe('a <b> é A "');
   });
 });

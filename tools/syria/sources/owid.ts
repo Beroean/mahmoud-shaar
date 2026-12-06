@@ -1,8 +1,7 @@
 /**
  * Yearly indices for Syria from Our World in Data's grapher CSVs (keyless, whole-world files):
- * V-Dem's two indices, and the earlier editions of two indices whose latest editions are entered
- * by hand (content/syria/curated.yaml), Freedom House's total score and Transparency
- * International's CPI. The hand-entered figures win where both have a year.
+ * V-Dem's two indices, Freedom House's total score, and the earlier editions of Transparency
+ * International's CPI (its latest come from TI's own files, ti.ts, which win where both have a year).
  */
 import { parse } from "csv-parse/sync";
 import type { Point } from "../../../src/pages/syria/reading";

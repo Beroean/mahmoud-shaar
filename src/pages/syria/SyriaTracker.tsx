@@ -325,6 +325,8 @@ const groupSummary = (t: Tally, lang: Lang) =>
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 const SCORED = INDICATORS.filter((i) => i.reading !== "context");
+/** Whether any measure is entered by hand (content/syria/curated.yaml); the page says so only then. */
+const HAND_ENTERED = INDICATORS.some((i) => i.source === "curated");
 
 export default function SyriaTracker() {
   const [lang, setLang] = useState<Lang>(() => initialLang());
@@ -386,7 +388,7 @@ export default function SyriaTracker() {
 
         <aside className="border-s-2 border-gold/50 bg-ink-1 px-4 py-4 mb-10 text-xs text-paper/60 leading-relaxed">
           <p>
-            <strong className="text-paper/90 font-normal">{s.asideLead}</strong> {s.asideRest}
+            <strong className="text-paper/90 font-normal">{s.asideLead}</strong> {s.asideRest(HAND_ENTERED)}
           </p>
           <p className="mt-2">
             {s.asideRule}{" "}
@@ -452,7 +454,8 @@ export default function SyriaTracker() {
 
 function Freshness({ feeds, lang }: { feeds: SyriaData["feeds"]; lang: Lang }) {
   const s = STRINGS[lang];
-  const keys = Object.keys(SOURCES) as SourceKey[];
+  // Only the sources some measure uses (so "entered by hand" goes when nothing is).
+  const keys = (Object.keys(SOURCES) as SourceKey[]).filter((k) => INDICATORS.some((i) => i.source === k || i.history === k));
   return (
     <section className="mt-14">
       <h2 className="font-serif text-2xl text-paper mb-2">{s.sourcesHeading}</h2>
