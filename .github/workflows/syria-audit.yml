@@ -16,6 +16,11 @@ on:
     # Mondays 06:17 UTC, well clear of the nightly build at 20:30.
     - cron: "17 6 * * 1"
   workflow_dispatch:
+    inputs:
+      test_claude:
+        description: "Only check that Claude can be reached with the token (a one-word reply), skipping the audit"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,7 +30,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Run by hand after setting or renewing CLAUDE_CODE_OAUTH_TOKEN: a one-turn reply, nothing else.
+  test-claude:
+    if: inputs.test_claude
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Ask Claude for one word
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: Reply with the single word OK and nothing else.
+          claude_args: --model claude-sonnet-5-5 --max-turns 1
+      - name: What Claude said
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -r '(if type == "array" then .[] else . end) | select(.type == "result") | "is_error: \(.is_error)", "result: \(.result // "(none)")"' "$FILE"
+
   audit:
+    if: ${{ !inputs.test_claude }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -93,6 +125,15 @@ jobs:
             --model claude-sonnet-5-5
             --max-turns 80
             --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,Bash(npm run syria:*),Bash(npm run lint),Bash(npx tsc -b),Bash(npx vitest run:*)"
+
+      # The action hides Claude's messages from the log; on a failure, show its final one (an API or
+      # sign-in error, typically), which says nothing about the repository's secrets.
+      - name: Why Claude failed
+        if: failure() && steps.claude.outcome == 'failure' && steps.claude.outputs.execution_file != ''
+        env:
+          FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -r '(if type == "array" then .[] else . end) | select(.type == "result") | "is_error: \(.is_error), turns: \(.num_turns)", "result: \(.result // "(none)")"' "$FILE"
 
       # Everything below checks Claude's work without trusting it.
       - name: Only allowed files changed

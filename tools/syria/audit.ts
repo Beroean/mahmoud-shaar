@@ -36,6 +36,12 @@ const DATA = resolve(ROOT, "public/data/syria/data.json");
 const SNOOZED = resolve(ROOT, "content/syria/audit-snoozed.yaml");
 const CURATED = resolve(ROOT, "content/syria/curated.yaml");
 
+/**
+ * A feed that fails is only flagged once its last good download is this old: publishers are down or
+ * rate-limit now and then, and the build keeps their last good figures meanwhile.
+ */
+export const FEED_STALE_DAYS = 7;
+
 /** The longest a check may be snoozed, so nothing is silenced for good. */
 export const MAX_SNOOZE_DAYS = 120;
 
@@ -200,6 +206,8 @@ export const CHECKS: Check[] = [
       { where: "strings.ts › cannotTell", get: cannotTell("en"), text: "the IMF has published none since 2010", lang: "en" },
       { where: "strings.ts › cannotTell (Arabic)", get: cannotTell("ar"), text: "ولم ينشر صندوق النقد الدولي أي رقم منذ 2010", lang: "ar" },
     ],
+    // The IMF's site turns away some servers (GitHub's runners among them, with a 403), so an IMF
+    // that can't be reached is noted and not flagged: there would be nothing to do about it.
     test: async (ctx) => {
       try {
         const v = await ctx.imfGdp();
@@ -207,10 +215,10 @@ export const CHECKS: Check[] = [
         const latest = years.sort().at(-1);
         return { ok: !latest || latest <= "2010", evidence: `latest IMF GDP (NGDPD) year for Syria: ${latest ?? "none"}` };
       } catch (e) {
-        return { ok: false, evidence: `could not reach the IMF DataMapper API: ${(e as Error).message}` };
+        return { ok: true, evidence: `not checked: could not reach the IMF DataMapper API (${(e as Error).message.slice(0, 80)})` };
       }
     },
-    fix: `If the IMF could not be reached, run the audit again; if it still fails, snooze for 14 days. If the IMF has published newer figures, this is news for the owner: do not rewrite the sentence yourself. Snooze the check for 120 days with the reason "IMF now has GDP for <year>: owner to decide whether to change the sentence or add GDP as a measure", and put that first in the PR description.`,
+    fix: `If the IMF has published newer figures, this is news for the owner: do not rewrite the sentence yourself. Snooze the check for 120 days with the reason "IMF now has GDP for <year>: owner to decide whether to change the sentence or add GDP as a measure", and put that first in the PR description.`,
   },
 
   // Index editions that should be out by now.
@@ -223,12 +231,16 @@ export const CHECKS: Check[] = [
   // The pipeline.
   {
     id: "feeds-ok",
-    claim: "Every feed downloaded in this build.",
+    claim: `Every feed has downloaded successfully in the last ${FEED_STALE_DAYS} days (one that failed only this time is noted, not flagged).`,
     test: (ctx) => {
-      const bad = Object.entries(ctx.data.feeds).filter(([k, f]) => k !== "curated" && !f.ok);
-      return { ok: !bad.length, evidence: bad.length ? bad.map(([k, f]) => `${k}: ${f.error ?? "failed"}`).join("; ") : "all feeds ok" };
+      const failed = Object.entries(ctx.data.feeds).filter(([k, f]) => k !== "curated" && !f.ok);
+      const age = (at: string | null) => (at ? (ctx.today.getTime() - Date.parse(at)) / 86_400_000 : Infinity);
+      const stale = failed.filter(([, f]) => age(f.fetchedAt) > FEED_STALE_DAYS);
+      const say = ([k, f]: (typeof failed)[number]) => `${k}: ${f.error ?? "failed"} (last good download ${f.fetchedAt?.slice(0, 10) ?? "never"})`;
+      if (!failed.length) return { ok: true, evidence: "all feeds ok" };
+      return { ok: !stale.length, evidence: stale.length ? stale.map(say).join("; ") : `failed this time only: ${failed.map(say).join("; ")}` };
     },
-    fix: "Run `npm run syria -- --only <feed>` to reproduce. If the publisher moved a file or changed a column, fix the source module in tools/syria/sources/ and its test in tools/syria/sources.test.ts, keeping the figures the same where both old and new exist. If the publisher is simply down, or a key is missing in CI, snooze for 7 days with the error as the reason.",
+    fix: "The feed has had no good download for over a week. Run `npm run syria -- --only <feed>` to reproduce. If the publisher moved a file or changed a column, fix the source module in tools/syria/sources/ and its test in tools/syria/sources.test.ts, keeping the figures the same where both old and new exist. If the publisher is simply down, or a key is missing in CI, snooze for 7 days with the error as the reason.",
   },
   {
     id: "measures-have-figures",
