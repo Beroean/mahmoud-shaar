@@ -87,11 +87,11 @@ describe("the audit's checks", () => {
     expect((await statusOf(ctx({}, far), "diesel-market-2024")).status).toBe("REVIEW");
   });
 
-  it("flag new IMF GDP figures, and an IMF that can't be reached", async () => {
+  it("flag new IMF GDP figures, but not an IMF that can't be reached", async () => {
     expect((await statusOf(ctx({ imfGdp: async () => ({ "2010": 60, "2025": 20 }) }), "imf-no-gdp-since-2010")).status).toBe("REVIEW");
-    const down = await statusOf(ctx({ imfGdp: async () => Promise.reject(new Error("HTTP 503")) }), "imf-no-gdp-since-2010");
-    expect(down.status).toBe("REVIEW");
-    expect(down.evidence).toContain("could not reach");
+    const down = await statusOf(ctx({ imfGdp: async () => Promise.reject(new Error("HTTP 403")) }), "imf-no-gdp-since-2010");
+    expect(down.status).toBe("PASS");
+    expect(down.evidence).toContain("not checked");
   });
 
   it("expect last year's edition only from the month it is due", async () => {
@@ -101,12 +101,22 @@ describe("the audit's checks", () => {
     expect((await statusOf(ctx({ today: new Date("2027-04-02") }, data), "edition-cpi")).status).toBe("REVIEW");
   });
 
-  it("flag failing feeds, empty measures and overdue hand-entered entries", async () => {
+  it("flag a feed only once it has failed for over a week", async () => {
     const data = good();
-    data.feeds.unhcr = { ...ok, ok: false, stale: true, error: "HTTP 500" };
+    data.feeds.unhcr = { ...ok, ok: false, stale: true, fetchedAt: "2026-12-05T20:40:00Z", error: "HTTP 429" };
+    const once = await statusOf(ctx({}, data), "feeds-ok");
+    expect(once.status).toBe("PASS");
+    expect(once.evidence).toBe("failed this time only: unhcr: HTTP 429 (last good download 2026-12-05)");
+    data.feeds.unhcr = { ...ok, ok: false, stale: true, fetchedAt: "2026-11-28T20:40:00Z", error: "HTTP 500" };
+    expect(await statusOf(ctx({}, data), "feeds-ok")).toMatchObject({ status: "REVIEW", evidence: "unhcr: HTTP 500 (last good download 2026-11-28)" });
+    data.feeds.unhcr = { ...ok, ok: false, stale: false, fetchedAt: null, error: "COMTRADE_KEY is not set" };
+    expect((await statusOf(ctx({}, data), "feeds-ok")).status).toBe("REVIEW");
+  });
+
+  it("flag empty measures and overdue hand-entered entries", async () => {
+    const data = good();
     data.series.cpi = [];
     const c = ctx({ curatedWarnings: ["series.cpi[0]: last checked 2026-08-01, over 90 days ago"] }, data);
-    expect((await statusOf(c, "feeds-ok")).evidence).toBe("unhcr: HTTP 500");
     expect((await statusOf(c, "measures-have-figures")).evidence).toBe("no figures for cpi");
     expect((await statusOf(c, "curated-checked")).status).toBe("REVIEW");
   });
