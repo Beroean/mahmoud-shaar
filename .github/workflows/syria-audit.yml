@@ -1,0 +1,141 @@
+name: Syria tracker audit
+
+# Weekly check of the Syria Recovery Tracker (tools/syria/audit.ts): the page's sentences against
+# the data, and the feeds' health. If every check passes, the run ends there and Claude isn't
+# started. If any needs review, Claude follows .claude/skills/syria-audit/SKILL.md (fix the sentence
+# or feed, or snooze the check with a reason), and this workflow checks the result and opens a pull
+# request. Nothing is merged: the owner reviews every PR.
+#
+# Needs, once:
+#   - the Claude GitHub App installed on this repository (its token opens the PR, so CI runs on it)
+#   - secret CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token` (uses the Claude subscription)
+#   - the secrets the nightly build already has: COMTRADE_KEY, CF_RADAR_TOKEN
+
+on:
+  schedule:
+    # Mondays 06:17 UTC, well clear of the nightly build at 20:30.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: syria-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+      # The Claude action exchanges this for the Claude GitHub App's token, which pushes the branch
+      # and opens the PR (a PR opened with GITHUB_TOKEN wouldn't start CI).
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # The same data as the nightly build: World Bank first (the Syria build reads it), then the
+      # Syria feeds, each starting from the nightly build's cache.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache/wdi
+          key: wdi-none
+          restore-keys: wdi-
+      - run: npm run wdi
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache/syria
+          key: syria-none
+          restore-keys: syria-
+      - run: npm run syria
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+          CF_RADAR_TOKEN: ${{ secrets.CF_RADAR_TOKEN }}
+
+      - name: Audit
+        id: audit
+        run: npm run -s syria:audit -- --json .cache/syria/audit.json | tee .cache/syria/audit.txt
+
+      # One audit PR at a time: while last week's is open, report and stop.
+      - name: Earlier audit PR still open?
+        id: open
+        if: steps.audit.outputs.review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName,url --jq '[.[] | select(.headRefName | startswith("syria-audit/"))][0].url // ""')
+          echo "url=$open" >> "$GITHUB_OUTPUT"
+          if [ -n "$open" ]; then echo "::notice::Checks need review, but the last audit PR is still open: $open"; fi
+
+      - name: Claude resolves the checks to review
+        id: claude
+        if: steps.audit.outputs.review == 'true' && steps.open.outputs.url == ''
+        uses: anthropics/claude-code-action@v1
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+          CF_RADAR_TOKEN: ${{ secrets.CF_RADAR_TOKEN }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow .claude/skills/syria-audit/SKILL.md from step 1 to step 4.
+            This week's audit report is in .cache/syria/audit.txt and .cache/syria/audit.json.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,Bash(npm run syria:*),Bash(npm run lint),Bash(npx tsc -b),Bash(npx vitest run:*)"
+
+      # Everything below checks Claude's work without trusting it.
+      - name: Only allowed files changed
+        if: steps.claude.outcome == 'success'
+        run: |
+          changed=$(git status --porcelain --untracked-files=all | cut -c4-)
+          echo "$changed"
+          [ -n "$changed" ] || { echo "::error::Claude finished without changing anything"; exit 1; }
+          bad=$(echo "$changed" | grep -vE '^(src/pages/syria/(indicators|ar|strings)\.ts|tools/syria/audit(\.test)?\.ts|tools/syria/sources/[a-z]+\.ts|tools/syria/sources\.test\.ts|content/syria/(audit-snoozed|curated)\.yaml)$' || true)
+          [ -z "$bad" ] || { echo "::error::Changed files outside the audit's scope: $bad"; exit 1; }
+          [ -s .cache/syria/audit-pr.md ] || { echo "::error::No PR description in .cache/syria/audit-pr.md"; exit 1; }
+
+      - name: Checks pass, and nothing is left to review
+        if: steps.claude.outcome == 'success'
+        run: |
+          npx tsc -b
+          npm run lint
+          npm test
+          npm run -s syria:audit -- --strict | tee .cache/syria/audit-after.txt
+
+      - name: Open the pull request
+        if: steps.claude.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.claude.outputs.github_token }}
+        run: |
+          day=$(date -u +%F)
+          branch="syria-audit/$day"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A src/pages/syria tools/syria content/syria
+          git commit -q -m "Syria tracker: weekly audit, $day"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$branch"
+          title=$(head -1 .cache/syria/audit-pr.md)
+          { tail -n +2 .cache/syria/audit-pr.md; printf '\n<details><summary>Audit after the changes</summary>\n\n```\n'; cat .cache/syria/audit-after.txt; printf '```\n</details>\n'; } > .cache/syria/pr-body.md
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$title" --body-file .cache/syria/pr-body.md
+
+      - name: Keep Claude's work if a check failed
+        if: failure() && steps.claude.outcome == 'success'
+        run: git diff > .cache/syria/audit.diff; git status --porcelain
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.audit.outcome != 'skipped'
+        with:
+          name: syria-audit
+          path: .cache/syria/audit*
+          if-no-files-found: ignore

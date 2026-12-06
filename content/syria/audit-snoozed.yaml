@@ -1,0 +1,11 @@
+# Syria tracker audit: checks put off for now (tools/syria/audit.ts, npm run syria:audit).
+#
+# A check that fails but can't or shouldn't be fixed yet (a publisher is late, a site is down) is
+# snoozed here, with the date it comes back and why. A snoozed check still runs and is listed as
+# SNOOZED; it stops asking for review until `until`. At most 120 days ahead, so nothing is silenced
+# for good. Remove an entry once its check passes again.
+#
+# <check id>:
+#   until: YYYY-MM-DD
+#   reason: why it is put off, and what should happen by then
+{}
