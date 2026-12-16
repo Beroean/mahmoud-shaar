@@ -7,7 +7,9 @@ name: Syria tracker audit
 # request. Nothing is merged: the owner reviews every PR.
 #
 # Needs, once:
-#   - the Claude GitHub App installed on this repository (its token opens the PR, so CI runs on it)
+#   - secret AUDIT_PR_TOKEN: a fine-grained personal access token for this repository only, with
+#     read and write access to Contents and Pull requests. It pushes the branch and opens the PR
+#     (a PR opened with GITHUB_TOKEN wouldn't start CI). Claude never sees it.
 #   - secret CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token` (uses the Claude subscription)
 #   - the secrets the nightly build already has: COMTRADE_KEY, CF_RADAR_TOKEN
 
@@ -37,7 +39,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,6 +48,8 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The same read-only token as the audit's Claude step, so this tests that too.
+          github_token: ${{ github.token }}
           # Claude's final message (and any error) on the run's summary page; the log hides it.
           display_report: "true"
           prompt: Reply with the single word OK and nothing else. Do not use any tools.
@@ -63,9 +66,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-      # The Claude action exchanges this for the Claude GitHub App's token, which pushes the branch
-      # and opens the PR (a PR opened with GITHUB_TOKEN wouldn't start CI).
-      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -118,6 +118,10 @@ jobs:
           CF_RADAR_TOKEN: ${{ secrets.CF_RADAR_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The workflow's read-only token, so the action doesn't fetch the Claude GitHub App's.
+          # The action revokes the token it uses as soon as Claude finishes, so the PR step below
+          # can't reuse it: it pushes with AUDIT_PR_TOKEN instead.
+          github_token: ${{ github.token }}
           # Claude's final message (and any error) on the run's summary page; the log hides it.
           display_report: "true"
           prompt: |
@@ -151,8 +155,9 @@ jobs:
       - name: Open the pull request
         if: steps.claude.outcome == 'success'
         env:
-          GH_TOKEN: ${{ steps.claude.outputs.github_token }}
+          GH_TOKEN: ${{ secrets.AUDIT_PR_TOKEN }}
         run: |
+          [ -n "$GH_TOKEN" ] || { echo "::error::Secret AUDIT_PR_TOKEN is not set, so the PR can't be opened"; exit 1; }
           day=$(date -u +%F)
           branch="syria-audit/$day"
           git config user.name "github-actions[bot]"
